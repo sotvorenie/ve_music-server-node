@@ -20,9 +20,10 @@ import {successResponse} from "@responses/successResponse.js";
 export const searchRouter = Router();
 
 searchRouter.get('/', getUser(), asyncHandler(async (req: Request, res: Response) => {
+    const {type} = typeSchema.parse(req.query)
     const currentUserId = req.user!.id
 
-    const search = await getUserSearchHistory(currentUserId)
+    const search = await getUserSearchHistory(currentUserId, type)
 
     res.json({
         data: search,

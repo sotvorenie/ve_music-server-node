@@ -3,15 +3,16 @@ import type {SearchType} from "@/generated/prisma/enums.js";
 
 export const getUserSearchHistory = async (
     currentUserId: number,
+    type: SearchType,
 ) => {
    return db.search.findMany({
         where: {
             userId: currentUserId,
+            type,
         },
         select: {
             id: true,
             search: true,
-            type: true,
         },
     })
 }
@@ -30,7 +31,6 @@ export const setToUserSearchHistory = async (
         select: {
             id: true,
             search: true,
-            type: true,
         },
     })
 
