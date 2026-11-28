@@ -1,4 +1,5 @@
 export * from './list.js'
+export * from './hints.js'
 export * from './randomList.js'
 export * from './item.js'
 export * from './update.js'

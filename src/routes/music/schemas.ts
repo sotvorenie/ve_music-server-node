@@ -3,7 +3,7 @@ import {z} from "zod";
 import {nameOptionalSchema} from "@schemas/nameSchema.js";
 import {pageLimitSchema} from "@schemas/pageLimitSchema.js";
 
-export const musicSchemaGenreIdAndArtistIdAndName = nameOptionalSchema.extend({
+export const genreIdAndArtistIdSchema = z.object({
     genre_id: z.string().optional().transform(Number),
     artist_id: z.string().optional().transform(Number),
 })
@@ -12,7 +12,7 @@ export const auditionsCountSchema = z.object({
     auditions_count: z.string().transform(Number),
 })
 
-export const getRandomMusicSchema = musicSchemaGenreIdAndArtistIdAndName.extend(pageLimitSchema.shape).extend({
+export const getRandomMusicSchema = genreIdAndArtistIdSchema.extend(nameOptionalSchema.shape).extend(pageLimitSchema.shape).extend({
     seed: z.string().transform(Number),
     exclude_id: z.string().transform(Number),
 })
