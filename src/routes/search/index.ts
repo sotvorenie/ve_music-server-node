@@ -5,7 +5,7 @@ import {
     getUserSearchHistory,
     setToUserSearchHistory
 } from "@routes/search/services/helpers.js";
-import {getTracksHints} from "@routes/search/services/index.js";
+import {getArtistsHints, getTracksHints} from "@routes/search/services/index.js";
 import {searchSchema, typeSchema} from "@routes/search/schemas.js";
 
 import {asyncHandler} from "@utils/asyncHandler.js";
@@ -30,6 +30,16 @@ searchRouter.get('/music/hints', asyncHandler(async (req: Request, res: Response
 
     res.json({
         data: music,
+    })
+}))
+
+searchRouter.get('/artists/hints', asyncHandler(async (req: Request, res: Response) => {
+    const {name} = nameSchema.parse(req.query)
+
+    const artists = await getArtistsHints(name)
+
+    res.json({
+        data: artists,
     })
 }))
 
