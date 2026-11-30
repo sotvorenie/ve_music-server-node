@@ -1,8 +1,8 @@
 import { Router, type Request, type Response } from 'express';
 
 import {adminMusicRouter} from "@routes/music/admin.js";
-import {getRandomMusicSchema, genreIdAndArtistIdSchema, setViewSchema} from "@routes/music/schemas.js";
-import {getRandomIds, getTrack, getTracks, getTracksHints} from "@routes/music/services/index.js";
+import {getRandomMusicSchema, setViewSchema} from "@routes/music/schemas.js";
+import {getRandomIds, getTrack, getTracks} from "@routes/music/services/index.js";
 
 import {asyncHandler} from "@utils/asyncHandler.js";
 import {getUser} from "@utils/auth.js";
@@ -10,7 +10,8 @@ import {getUser} from "@utils/auth.js";
 import {pageLimitSchema} from "@schemas/pageLimitSchema.js";
 import {idSchema} from "@schemas/idSchema.js";
 import {isAdminSchema} from "@schemas/isAdminSchema.js";
-import {nameOptionalSchema, nameSchema} from "@schemas/nameSchema.js";
+import {nameOptionalSchema} from "@schemas/nameSchema.js";
+import {genreIdAndArtistIdSchema} from "@schemas/genreIdAndArtistIdSchema.js";
 
 export const musicRouter = Router();
 
@@ -35,17 +36,6 @@ musicRouter.get('/', asyncHandler(async (req: Request, res: Response) => {
             total,
             hasMore: (skip + limit) < total,
         },
-    })
-}))
-
-musicRouter.get('/hints', asyncHandler(async (req: Request, res: Response) => {
-    const {name, genre_id: genreId, artist_id: artistId} =
-        genreIdAndArtistIdSchema.extend(nameSchema.shape).parse(req.query)
-
-    const music = await getTracksHints(name, genreId, artistId)
-
-    res.json({
-        data: music,
     })
 }))
 

@@ -5,6 +5,7 @@ import {
     getUserSearchHistory,
     setToUserSearchHistory
 } from "@routes/search/services/helpers.js";
+import {getTracksHints} from "@routes/search/services/index.js";
 import {searchSchema, typeSchema} from "@routes/search/schemas.js";
 
 import {asyncHandler} from "@utils/asyncHandler.js";
@@ -14,10 +15,23 @@ import {deleteFromDB} from "@services/deleteFromDB.js";
 import {modelMap} from "@services/modelMap.js";
 
 import {idSchema} from "@schemas/idSchema.js";
+import {nameSchema} from "@schemas/nameSchema.js";
+import {genreIdAndArtistIdSchema} from "@schemas/genreIdAndArtistIdSchema.js";
 
 import {successResponse} from "@responses/successResponse.js";
 
 export const searchRouter = Router();
+
+searchRouter.get('/music/hints', asyncHandler(async (req: Request, res: Response) => {
+    const {name, genre_id: genreId, artist_id: artistId} =
+        genreIdAndArtistIdSchema.extend(nameSchema.shape).parse(req.query)
+
+    const music = await getTracksHints(name, genreId, artistId)
+
+    res.json({
+        data: music,
+    })
+}))
 
 searchRouter.get('/', getUser(), asyncHandler(async (req: Request, res: Response) => {
     const {type} = typeSchema.parse(req.query)

@@ -2,11 +2,7 @@ import {z} from "zod";
 
 import {nameOptionalSchema} from "@schemas/nameSchema.js";
 import {pageLimitSchema} from "@schemas/pageLimitSchema.js";
-
-export const genreIdAndArtistIdSchema = z.object({
-    genre_id: z.string().optional().transform(Number),
-    artist_id: z.string().optional().transform(Number),
-})
+import {genreIdAndArtistIdSchema} from "@schemas/genreIdAndArtistIdSchema.js";
 
 export const auditionsCountSchema = z.object({
     auditions_count: z.string().transform(Number),

@@ -22,11 +22,13 @@ export const getTracksHints = async (
         status: 'READY',
     } satisfies Prisma.MusicWhereInput
 
-    return db.music.findMany({
+    const data = await db.music.findMany({
         where,
         select: {
             name: true,
         },
         take: 6,
     })
+
+    return data.flatMap(r => r.name)
 }
