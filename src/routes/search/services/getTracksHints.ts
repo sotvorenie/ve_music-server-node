@@ -1,4 +1,3 @@
-import {Prisma} from "@/generated/prisma/client.js";
 import {db} from "@/db.js";
 
 export const getTracksHints = async (
@@ -6,24 +5,22 @@ export const getTracksHints = async (
     genreId: number,
     artistId: number,
 ) => {
-    const where = {
-        name: {
-            contains: name,
-            mode: 'insensitive' as const,
-        },
-        ...(genreId >= 0 && { genreId }),
-        ...(artistId >= 0 && {
-            artists: {
-                some: {
-                    id: artistId,
-                },
-            },
-        }),
-        status: 'READY',
-    } satisfies Prisma.MusicWhereInput
-
     const data = await db.music.findMany({
-        where,
+        where: {
+            name: {
+                contains: name,
+                mode: 'insensitive' as const,
+            },
+            ...(genreId >= 0 && { genreId }),
+            ...(artistId >= 0 && {
+                artists: {
+                    some: {
+                        id: artistId,
+                    },
+                },
+            }),
+            status: 'READY',
+        },
         select: {
             name: true,
         },
