@@ -22,18 +22,6 @@ export const setToUserSearchHistory = async (
     search: string,
     type: SearchType,
 ) => {
-    const newSearch = await db.search.create({
-        data: {
-            search,
-            userId: currentUserId,
-            type,
-        },
-        select: {
-            id: true,
-            search: true,
-        },
-    })
-
     const searchList = await db.search.findMany({
         where: {
             userId: currentUserId,
@@ -44,7 +32,23 @@ export const setToUserSearchHistory = async (
         },
         select: {
             id: true,
+            search: true,
         }
+    })
+
+    const isDuplicate = searchList.some(s => s.search === search)
+    if (isDuplicate) return
+
+    const newSearch = await db.search.create({
+        data: {
+            search,
+            userId: currentUserId,
+            type,
+        },
+        select: {
+            id: true,
+            search: true,
+        },
     })
 
     if (searchList?.length > 5 && searchList[0]?.id) {
