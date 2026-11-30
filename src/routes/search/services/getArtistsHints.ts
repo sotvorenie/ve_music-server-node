@@ -3,7 +3,7 @@ import {db} from "@/db.js";
 export const getArtistsHints = async (
     name: string,
 ) => {
-    const data = await db.music.findMany({
+    const data = await db.artist.findMany({
         where: {
             name: {
                 contains: name,
