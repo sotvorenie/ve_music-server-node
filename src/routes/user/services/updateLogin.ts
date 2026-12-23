@@ -11,13 +11,12 @@ export const updateUserLogin = async (
 
     const userWithLogin = await db.user.findUnique({
         where: {
-            login
+            login: formattedLogin,
         },
         select: {
             id: true,
         },
     })
-
     if (userWithLogin) throw duplicationLoginException
 
     await db.user.update({
