@@ -25,6 +25,7 @@ export const updateUserLogin = async (
         },
         data: {
             login: formattedLogin,
+            tokenVersion: {increment: 1},
         },
     })
 }
